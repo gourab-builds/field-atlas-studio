@@ -396,3 +396,55 @@ button.studio-radial-glow:focus-visible { outline:2px solid #f5ffc9; outline-off
     width:min(calc(100% - 28px),calc((81vh - 72px) * var(--poster-aspect, .666667)));
   }
 }
+
+/* One moving hover plate, never one fading background per toolbar button. */
+@media (min-width:769px) and (hover:hover) and (pointer:fine) {
+  .studio-spotlight-nav .desktop-nav-tab {
+    transition: none;
+    background:transparent;
+    border-color:transparent;
+  }
+  .studio-spotlight-nav .desktop-nav-tab:not(.is-active):not(:disabled):hover {
+    background:transparent;
+    border-color:transparent;
+    color:#f4f9ef;
+  }
+  .studio-spotlight-nav .desktop-nav-tab.is-active,
+  .studio-spotlight-nav .desktop-nav-tab.is-active:not(:disabled):hover {
+    background:#2a392f;
+    border-color:#647b61;
+    color:#d9f0d1;
+  }
+  .studio-spotlight-nav .desktop-nav-tab .nav-icon-wrap { transition:transform 90ms ease; }
+  .studio-spotlight-nav .desktop-nav-tab:not(.is-active):not(:disabled):hover .nav-icon-wrap { transform:none; }
+  .studio-spotlight-nav .studio-nav-hover-plate {
+    position:absolute;
+    z-index:0;
+    top:0;left:5px;right:5px;
+    height:var(--studio-hover-height,48px);
+    pointer-events:none;
+    border:1px solid #435347;
+    border-radius:13px;
+    background:#29332e;
+    opacity:0;
+    visibility:hidden;
+    transform:translate3d(0,var(--studio-hover-y,0px),0);
+    /* Position tracks exactly; only the faint spotlight may glide.
+       No outlined plate is allowed to trail behind the current item. */
+    transition:none;
+  }
+  .studio-spotlight-nav[data-hovering="true"] .studio-nav-hover-plate {
+    opacity:1;visibility:visible;
+  }
+  .studio-nav-tooltip {
+    visibility:hidden;opacity:0;
+    transition:none;
+    display:block;
+  }
+  .studio-nav-tooltip[data-visible="true"] {
+    opacity:1;visibility:visible;
+  }
+  .studio-nav-tooltip > span { animation:none; }
+}
+@media(max-width:768px),(hover:none) and (pointer:coarse){.studio-nav-tooltip{display:none;}}
+@media(prefers-reduced-motion:reduce){.studio-nav-hover-plate{transition:none!important;}}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type FocusEvent } from "react";
+import { useEffect, useRef, type PointerEvent, type FocusEvent } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -58,59 +58,92 @@ export default function DesktopNavBar({
   tabDots = {},
 }: DesktopNavBarProps) {
   const { t } = useTranslation();
-  // Adapted from Vengeance UI Spotlight Navbar (MIT), using a single CSS
-  // transform instead of a motion library or per-pointer React renders.
+  // A single hover plate and tooltip, updated only when the actual button
+  // changes. Do not queue timers or React renders while traversing the rail.
   const navRef = useRef<HTMLElement>(null);
-  const timer = useRef<number | undefined>(undefined);
-  const [tip, setTip] = useState<{ label: string; x: number; y: number } | null>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
+  const tipTextRef = useRef<HTMLSpanElement>(null);
+  const hoveredRef = useRef<HTMLElement | null>(null);
+
   const moveSpotlight = (button: HTMLElement) => {
     const nav = navRef.current;
     if (!nav) return;
-    const rect = button.getBoundingClientRect(), bounds = nav.getBoundingClientRect();
-    nav.style.setProperty("--studio-spotlight-y", `${rect.top - bounds.top + nav.scrollTop + rect.height / 2}px`);
-  };
-  const hideTooltip = () => { window.clearTimeout(timer.current); setTip(null); };
-  const showTooltip = (target: EventTarget | null, immediate = false) => {
-    if (!(target instanceof Element)) return;
-    const button = target.closest<HTMLElement>("button[data-tooltip]");
-    if (!button || !navRef.current?.contains(button)) return;
-    moveSpotlight(button);
-    window.clearTimeout(timer.current);
     const rect = button.getBoundingClientRect();
-    const next = { label: button.dataset.tooltip ?? "", x: rect.right + 10, y: rect.top + rect.height / 2 };
-    if (immediate) setTip(next);
-    else timer.current = window.setTimeout(() => setTip(next), 95);
+    const bounds = nav.getBoundingClientRect();
+    const y = rect.top - bounds.top + nav.scrollTop;
+    nav.style.setProperty("--studio-spotlight-y", `${y + rect.height / 2}px`);
+    nav.style.setProperty("--studio-hover-y", `${y}px`);
+    nav.style.setProperty("--studio-hover-height", `${rect.height}px`);
   };
-  const resetSpotlight = () => {
+
+  const hideTooltip = () => {
+    tipRef.current?.removeAttribute("data-visible");
+  };
+
+  const clearHover = () => {
+    hoveredRef.current = null;
+    navRef.current?.removeAttribute("data-hovering");
     hideTooltip();
+  };
+
+  const showTooltip = (target: EventTarget | null, fromKeyboard = false) => {
+    const nav = navRef.current;
+    const button = target instanceof Element ? target.closest<HTMLElement>("button[data-tooltip]") : null;
+    if (!nav || !button || !nav.contains(button)) {
+      clearHover();
+      return;
+    }
+    if (!fromKeyboard && hoveredRef.current === button) return;
+    hoveredRef.current = button;
+    moveSpotlight(button);
+    nav.setAttribute("data-hovering", "true");
+    const rect = button.getBoundingClientRect();
+    const tip = tipRef.current;
+    const label = tipTextRef.current;
+    if (tip && label) {
+      label.textContent = button.dataset.tooltip ?? "";
+      // Position and text update together, immediately, so fast movement
+      // cannot leave the previous item's label beside the new item.
+      tip.style.left = `${rect.right + 10}px`;
+      tip.style.top = `${rect.top + rect.height / 2}px`;
+      tip.setAttribute("data-visible", "true");
+    }
+  };
+
+  const resetSpotlight = () => {
+    clearHover();
     const active = navRef.current?.querySelector<HTMLElement>('button[aria-current="page"]');
     if (active) moveSpotlight(active);
   };
   useEffect(() => {
+    if (hoveredRef.current) return;
     const active = navRef.current?.querySelector<HTMLElement>('button[aria-current="page"]');
     if (active) moveSpotlight(active);
   }, [activeTab, panelOpen]);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
   useEffect(() => {
-    if (!tip) return;
-    const clear = () => setTip(null);
-    window.addEventListener("resize", clear);
-    return () => window.removeEventListener("resize", clear);
-  }, [tip]);
+    window.addEventListener("resize", resetSpotlight);
+    window.addEventListener("blur", resetSpotlight);
+    return () => {
+      window.removeEventListener("resize", resetSpotlight);
+      window.removeEventListener("blur", resetSpotlight);
+    };
+  }, []);
 
   const locationToggleLabel = isLocationVisible
     ? t("shell.nav.hideLocation")
     : t("shell.nav.showLocation");
   return (
     <nav ref={navRef} className="desktop-nav-bar studio-spotlight-nav" aria-label={t("shell.nav.sections")}
+      onPointerMove={(event: PointerEvent<HTMLElement>) => { if (event.pointerType === "mouse") showTooltip(event.target); }}
       onPointerOver={(event: PointerEvent<HTMLElement>) => { if (event.pointerType === "mouse") showTooltip(event.target); }}
-      onPointerLeave={resetSpotlight} onScroll={hideTooltip}
+      onPointerLeave={resetSpotlight} onScroll={resetSpotlight}
       onFocus={(event: FocusEvent<HTMLElement>) => { if (event.target.matches(":focus-visible")) showTooltip(event.target, true); }}
       onClick={hideTooltip}
-      onBlur={(event: FocusEvent<HTMLElement>) => { if (!event.currentTarget.contains(event.relatedTarget)) hideTooltip(); }}
+      onBlur={(event: FocusEvent<HTMLElement>) => { if (!event.currentTarget.contains(event.relatedTarget)) resetSpotlight(); }}
       onKeyDown={(event) => { if (event.key === "Escape") hideTooltip(); }}
     >
       <span className="studio-nav-light" aria-hidden="true" />
+      <span className="studio-nav-hover-plate" aria-hidden="true" />
       <NavTab
         variant="desktop"
         label={t("shell.nav.location")}
@@ -157,7 +190,7 @@ export default function DesktopNavBar({
         dot={tabDots.settings}
         onClick={() => onTabChange("settings")}
       />
-      {tip && createPortal(<span className="studio-nav-tooltip" aria-hidden="true" style={{ left: tip.x, top: tip.y }}><span>{tip.label}</span></span>, document.body)}
+      {createPortal(<span ref={tipRef} className="studio-nav-tooltip" aria-hidden="true"><span ref={tipTextRef} /></span>, document.body)}
     </nav>
   );
 }
