@@ -23,10 +23,71 @@
  <meta name="twitter:image" content="https://field-atlas-studio.pages.dev/assets/social-preview.jpg">
  <meta name="twitter:image:alt" content="An example of custom map poster artwork created in Field Atlas Studio">
  <title>Field Atlas Studio | Custom Map Poster Maker</title>
+ <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" type="image/x-icon">
  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
  <link rel="manifest" href="/site.webmanifest">
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://field-atlas-studio.pages.dev/#publisher",
+      "name": "Gourab Dandapat",
+      "url": "https://github.com/gourab-builds"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://field-atlas-studio.pages.dev/#website",
+      "name": "Field Atlas Studio",
+      "url": "https://field-atlas-studio.pages.dev/",
+      "publisher": {
+        "@id": "https://field-atlas-studio.pages.dev/#publisher"
+      },
+      "description": "Custom map poster and wallpaper editor for locations worldwide.",
+      "about": {
+        "@id": "https://field-atlas-studio.pages.dev/#application"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://field-atlas-studio.pages.dev/#application",
+      "name": "Field Atlas Studio",
+      "url": "https://field-atlas-studio.pages.dev/",
+      "description": "An adaptation of Terraink for creating custom city map posters and wallpapers using open geographic data. Customize themes, map layers, typography, layouts, markers and imported GPX routes, and export PNG, print PDF or layered raster SVG artwork.",
+      "publisher": {
+        "@id": "https://field-atlas-studio.pages.dev/#publisher"
+      },
+      "isPartOf": {
+        "@id": "https://field-atlas-studio.pages.dev/#website"
+      },
+      "isBasedOn": {
+        "@type": "SoftwareApplication",
+        "name": "Terraink",
+        "url": "https://github.com/yousifamanuel/terraink",
+        "creator": {
+          "@type": "Person",
+          "name": "Yousuf Amanuel"
+        }
+      },
+      "applicationCategory": "DesignApplication",
+      "browserRequirements": "Requires JavaScript and WebGL; uncached map tiles require internet access.",
+      "operatingSystem": "Compatible desktop and mobile web browsers",
+      "isAccessibleForFree": true,
+      "license": "https://field-atlas-studio.pages.dev/licenses/AGPL-3.0.txt",
+      "image": "https://field-atlas-studio.pages.dev/assets/social-preview.jpg",
+      "featureList": [
+        "Worldwide Web Mercator maps and local place search",
+        "Themes, colors, map layers, text and layout customization",
+        "Custom markers and GPX route import",
+        "PNG, print PDF and layered raster SVG export"
+      ]
+    }
+  ]
+}
+ </script>
 </head>
 <body>
  <div id="root"></div>
@@ -35,6 +96,16 @@
      <h1>Field Atlas Studio</h1>
      <p>Create custom city map posters and wallpapers using open geographic data. Explore worldwide maps, choose themes, colors, layers, labels and layouts, add markers or import GPX routes, then export PNG, PDF or layered raster SVG artwork.</p>
      <p>The interactive map editor requires JavaScript and WebGL. Please enable JavaScript to use the studio. New map areas require an internet connection; saved designs and the place index are handled locally in your browser.</p>
+     <h2>About the map editor</h2>
+     <dl>
+       <dt>Which places can I make a poster of?</dt>
+       <dd>Search populated places worldwide through the built-in place index or enter coordinates. Map coverage uses worldwide Web Mercator tiles; new map areas need an internet connection.</dd>
+       <dt>Which files can I export?</dt>
+       <dd>Download PNG, print PDF or layered raster SVG (RSVG). RSVG contains raster layers, not editable raw vector geography.</dd>
+       <dt>Do I need an account?</dt>
+       <dd>No account or subscription is required for the editor.</dd>
+     </dl>
+     <p>Field Atlas Studio is an independently hosted adaptation of <a href="https://github.com/yousifamanuel/terraink">Terraink</a>, originally written by Yousuf Amanuel, under the <a href="/licenses/AGPL-3.0.txt">AGPL-3.0-or-later license</a>.</p>
      <p><a href="/privacy.html">Privacy and data</a> · <a href="https://github.com/gourab-builds/field-atlas-studio">Source code and documentation</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
    </main>
  </noscript>

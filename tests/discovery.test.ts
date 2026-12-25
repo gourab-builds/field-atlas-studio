@@ -34,3 +34,37 @@ describe("search discovery", () => {
     expect(llms).toContain("Yousuf Amanuel");
   });
 });
+
+test("truthful structured website and application metadata retains upstream attribution", () => {
+  const html = read("index.html");
+  const raw = html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)?.[1];
+  expect(raw).toBeTruthy();
+  const graph = JSON.parse(raw!)["@graph"];
+  const publisher = graph.find((node: any) => node["@type"] === "Person");
+  const website = graph.find((node: any) => node["@type"] === "WebSite");
+  const app = graph.find((node: any) => node["@type"] === "WebApplication");
+  expect(publisher.name).toBe("Gourab Dandapat");
+  expect(publisher.url).toBe("https://github.com/gourab-builds");
+  expect(website.url).toBe(HOME);
+  expect(website.publisher["@id"]).toBe(publisher["@id"]);
+  expect(app.publisher["@id"]).toBe(publisher["@id"]);
+  expect(app.isBasedOn.name).toBe("Terraink");
+  expect(app.isBasedOn.creator.name).toBe("Yousuf Amanuel");
+  expect(app.isAccessibleForFree).toBe(true);
+  expect(raw).not.toContain("aggregateRating");
+  expect(raw).not.toContain('"review"');
+  expect(read("public/sitemap.xml").match(/<lastmod>2026-12-25<\/lastmod>/g)).toHaveLength(2);
+  expect(html).toContain('href="/favicon.ico"');
+  const icon = readFileSync(new URL("../public/favicon.ico", import.meta.url));
+  expect(icon.readUInt16LE(2)).toBe(1);
+  expect(icon.readUInt16LE(4)).toBe(2);
+  for (const [index, size] of [16, 32].entries()) {
+    const entry = 6 + index * 16;
+    expect(icon[entry]).toBe(size);
+    expect(icon[entry + 1]).toBe(size);
+    const length = icon.readUInt32LE(entry + 8);
+    const offset = icon.readUInt32LE(entry + 12);
+    const expected = readFileSync(new URL("../public/assets/favicon-" + size + ".png", import.meta.url));
+    expect(icon.subarray(offset, offset + length).equals(expected)).toBe(true);
+  }
+});
