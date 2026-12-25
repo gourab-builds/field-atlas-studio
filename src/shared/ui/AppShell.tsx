@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import {
@@ -120,6 +120,34 @@ export default function AppShell() {
   // Desktop state
   const [desktopTab, setDesktopTab] = useState<MobileTab>("theme");
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(false);
+  const previousPosterRect = useRef<DOMRect | null>(null);
+  const posterMotion = useRef<Animation | null>(null);
+  const changeDesktopPanelOpen = useCallback((open: boolean) => {
+    const frame = document.querySelector<HTMLElement>(".app-shell > .preview-panel .poster-frame");
+    previousPosterRect.current = frame?.getBoundingClientRect() ?? null;
+    setDesktopPanelOpen(open);
+  }, []);
+  // FLIP: the MapLibre canvas changes layout only once, then moves with a
+  // compositor transform instead of resizing/repainting on every frame.
+  useLayoutEffect(() => {
+    const before = previousPosterRect.current;
+    previousPosterRect.current = null;
+    if (!before || !window.matchMedia("(min-width: 769px) and (hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frame = document.querySelector<HTMLElement>(".app-shell > .preview-panel .poster-frame");
+    if (!frame || !frame.animate) return;
+    posterMotion.current?.cancel();
+    const after = frame.getBoundingClientRect();
+    if (after.width < 1 || after.height < 1) return;
+    const dx = before.left + before.width/2 - after.left - after.width/2;
+    const dy = before.top + before.height/2 - after.top - after.height/2;
+    const sx = before.width/after.width, sy = before.height/after.height;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx-1) < .01 && Math.abs(sy-1) < .01) return;
+    posterMotion.current = frame.animate([
+      { transform: `translate3d(${dx}px,${dy}px,0) scale(${sx},${sy})` },
+      { transform: "translate3d(0,0,0) scale(1,1)" }
+    ], { duration: 230, easing: "cubic-bezier(.22,.72,.17,1)" });
+  }, [desktopPanelOpen]);
+  useEffect(() => () => posterMotion.current?.cancel(), []);
   const [desktopLocationRowVisible, setDesktopLocationRowVisible] =
     useState(true);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -152,7 +180,7 @@ export default function AppShell() {
     const handler = (e: Event) => {
       const { tab } = (e as CustomEvent<OpenPanelTabDetail>).detail;
       setDesktopTab(tab);
-      setDesktopPanelOpen(true);
+      changeDesktopPanelOpen(true);
       setMobileTab(tab);
     };
     window.addEventListener(OPEN_PANEL_TAB_EVENT, handler);
@@ -240,10 +268,10 @@ export default function AppShell() {
 
   const handleDesktopTabChange = (tab: MobileTab) => {
     if (tab === desktopTab && desktopPanelOpen) {
-      setDesktopPanelOpen(false);
+      changeDesktopPanelOpen(false);
     } else {
       setDesktopTab(tab);
-      setDesktopPanelOpen(true);
+      changeDesktopPanelOpen(true);
       markTabHintsSeen(tab);
     }
   };
@@ -271,6 +299,7 @@ export default function AppShell() {
       className="app-shell"
       data-mobile-tab={mobileTab}
       data-desktop-tab={desktopTab}
+      data-editor-open={desktopPanelOpen ? "true" : "false"}
     >
       <GeneralHeader onAboutOpen={() => setAboutOpen(true)} />
       <InstallPrompt />
@@ -333,7 +362,12 @@ export default function AppShell() {
       <div className="desktop-left-panel">
         <div
           className={`desktop-settings-slide${desktopPanelOpen ? " is-open" : ""}`}
+          aria-hidden={!desktopPanelOpen}
         >
+          <div className="studio-panel-heading">
+            <div><span className="studio-panel-eyebrow">{t("shell.nav.sections")}</span><h2>{t(`shell.nav.${desktopTab}`)}</h2></div>
+            <button className="studio-panel-close" type="button" aria-label={t("shell.common.close")} onClick={() => changeDesktopPanelOpen(false)}><CloseIcon /></button>
+          </div>
           <Suspense fallback={null}>
             <SettingsPanel activeTab={desktopTab} />
           </Suspense>

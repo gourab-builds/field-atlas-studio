@@ -13,3 +13,7 @@ Search includes GeoNames cities1000 populated places and administrative seats. I
 Fresh uncached map tiles are fetched directly from OpenFreeMap. The site is independent of terraink.app, but this does not make the entire world's map data offline: a limited cache retains recently viewed tiles. For an offline regional collection or a full offline globe, procure an appropriately licensed OpenMapTiles-compatible dataset, host its TileJSON and tiles locally, and adjust configuration and CSP. Do not bulk download from the public tile endpoint. Map accuracy and update cadence depend on upstream mapping and tile generation; a newly edited street may not appear immediately.
 
 To refresh the local place index, run `python3 scripts/refresh-gazetteer.py`, then rebuild. Source files are downloaded from GeoNames; no API key is needed. The generated metadata is in public/data/sources.json.
+
+## Interface components (December 25 redesign)
+- Vengeance UI by Ashutoshx7 (MIT), [Spotlight Navbar](https://www.vengenceui.com/components/spotlight-navbar) and [Radial Glow Button](https://www.vengenceui.com/components/radial-glow-button), adapted to native CSS and the existing React controls to avoid extra motion runtimes. License: public/licenses/VENGEANCE-UI.txt.
+- Skiper UI [Vercel Tooltip](https://skiper-ui.com/v1/skiper43) is a design reference; the studio's independently implemented tooltip uses CSS entrance motion and keyboard-focus feedback. No gated component source was imported.

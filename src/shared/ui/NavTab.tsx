@@ -39,7 +39,7 @@ export default function NavTab({
       type="button"
       className={classes}
       onClick={onClick}
-      title={isDesktop ? (actionLabel ?? label) : undefined}
+      data-tooltip={isDesktop ? (actionLabel ?? label) : undefined}
       aria-label={isDesktop ? (actionLabel ?? label) : undefined}
       aria-current={ariaCurrent}
       aria-pressed={ariaPressed}

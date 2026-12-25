@@ -1,3 +1,5 @@
+import { useState, useId } from "react";
+import { ChevronDownIcon } from "@/shared/ui/Icons";
 import { useTranslation } from "react-i18next";
 
 interface SettingsInfoProps {
@@ -18,6 +20,8 @@ export default function SettingsInfo({
   coordinates,
 }: SettingsInfoProps) {
   const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
   const rows = [
     { label: t("poster.info.location"), value: location },
     { label: t("poster.info.theme"), value: theme },
@@ -28,9 +32,12 @@ export default function SettingsInfo({
   ];
 
   return (
-    <section className="settings-info-card" aria-label={t("poster.info.ariaLabel")}>
-      <h3 className="settings-info-title">{t("poster.info.title")}</h3>
-      <dl className="settings-info-list">
+    <section className="settings-info-card" data-expanded={expanded} aria-label={t("poster.info.ariaLabel")}>
+      <div className="studio-summary-heading">
+        <h3 className="settings-info-title">{t("poster.info.title")}</h3>
+        <button className="studio-summary-toggle" type="button" aria-label={t("poster.info.title")} aria-expanded={expanded} aria-controls={detailsId} onClick={() => setExpanded(v => !v)}><ChevronDownIcon /></button>
+      </div>
+      <dl id={detailsId} className="settings-info-list">
         {rows.map((row) => (
           <div key={row.label} className="settings-info-row">
             <dt>{row.label}</dt>

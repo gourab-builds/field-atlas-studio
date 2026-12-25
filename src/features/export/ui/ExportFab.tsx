@@ -1,3 +1,4 @@
+import { RadialGlowButton } from "@/shared/ui/RadialGlowButton";
 import { useEffect, useState } from "react";
 import { useExport } from "@/features/export/application/useExport";
 import type { ExportFormat } from "@/features/export/domain/types";
@@ -62,7 +63,7 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
 
   return (
     <>
-      <button
+      <RadialGlowButton
         type="button"
         className={triggerClass}
         aria-label={t("export.fab.exportPoster")}
@@ -73,7 +74,7 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
       >
         <DownloadIcon />
         {!isMobile && <span>{t("export.fab.download")}</span>}
-      </button>
+      </RadialGlowButton>
 
       {isOpen ? (
         <div
