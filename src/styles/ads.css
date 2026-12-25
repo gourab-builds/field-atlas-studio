@@ -1,0 +1,46 @@
+/* ══════════════════════════════════════════════════════════════
+   Ads — sidebar ad slot styles
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Shared label ── */
+
+.panel-ad-label {
+  margin: 0 0 6px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(150, 185, 210, 0.5);
+  color: hsl(from rgba(150, 185, 210, 0.5) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  text-align: center;
+}
+
+/* Zero-height measuring wrapper — lets AdUnit read the available width
+   before committing an <ins> to the DOM (avoids 0-width ad requests). */
+.ad-unit-measure {
+  width: 100%;
+}
+
+/* ── Ad unit slot ── */
+
+.ad-unit-slot {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ── Right sidebar slot (desktop right panel) ── */
+
+.ad-unit-slot.sidebar-ad-slot {
+  padding: 12px;
+  background: rgba(10, 20, 31, 0.72);
+  background: hsl(from rgba(10, 20, 31, 0.72) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(146, 176, 200, 0.2);
+  border: 1px solid hsl(from rgba(146, 176, 200, 0.2) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  border-radius: inherit;
+}

@@ -1,0 +1,239 @@
+{
+  "controls": {
+    "decorations": [
+      "snow",
+      "snowflakes",
+      "baubles",
+      "sparkles"
+    ],
+    "density": {
+      "min": 20,
+      "max": 300,
+      "step": 10,
+      "default": 100
+    },
+    "size": {
+      "min": 20,
+      "max": 300,
+      "step": 10,
+      "default": [
+        50,
+        150
+      ]
+    }
+  },
+  "decorations": {
+    "designWidth": 300,
+    "designHeight": 400,
+    "colors": {
+      "shine": "#FFFFFF",
+      "bulbs": [
+        "#FF5A5A",
+        "#FFD25A",
+        "#5AD17A",
+        "#5AA8FF"
+      ]
+    },
+    "spreadTries": 8,
+    "credits": {
+      "keepFree": true,
+      "width": 40,
+      "height": 5,
+      "gap": 2
+    },
+    "snow": {
+      "seed": 97,
+      "dots": {
+        "count": [
+          90,
+          130
+        ],
+        "size": 1.4,
+        "area": {
+          "place": "all",
+          "depth": 1
+        },
+        "opacity": [
+          0.45,
+          0.95
+        ],
+        "color": "snow"
+      }
+    },
+    "snowflakes": {
+      "seed": 808,
+      "stroke": 0.075,
+      "branch": {
+        "at": 0.55,
+        "length": 0.3,
+        "turn": 0.5
+      },
+      "flakes": {
+        "count": [
+          14,
+          20
+        ],
+        "size": 9,
+        "area": {
+          "place": "all",
+          "depth": 1
+        }
+      },
+      "dots": {
+        "count": [
+          30,
+          50
+        ],
+        "size": 1,
+        "area": {
+          "place": "all",
+          "depth": 1
+        },
+        "opacity": [
+          0.45,
+          0.95
+        ],
+        "color": "snow"
+      }
+    },
+    "snowCap": {
+      "seed": 307,
+      "wave": 26,
+      "depth": [
+        9,
+        15
+      ],
+      "edge": {
+        "width": 1.2,
+        "opacity": 0.3
+      },
+      "icicles": {
+        "perPoster": 20,
+        "min": 8,
+        "jitter": 0.9,
+        "length": [
+          5,
+          42
+        ],
+        "width": [
+          6,
+          12
+        ],
+        "shortBias": 1.8,
+        "root": 0.5,
+        "belly": 0.32,
+        "taper": 0.32,
+        "shade": 0.25
+      },
+      "dots": {
+        "count": [
+          40,
+          60
+        ],
+        "size": 1.1,
+        "area": {
+          "place": "all",
+          "depth": 1
+        },
+        "opacity": [
+          0.25,
+          0.5
+        ],
+        "color": "ink"
+      }
+    },
+    "baubles": {
+      "seed": 401,
+      "count": [
+        6,
+        8
+      ],
+      "size": 11,
+      "length": [
+        24,
+        84
+      ],
+      "jitter": 0.5,
+      "thread": {
+        "width": 0.8,
+        "opacity": 0.8
+      },
+      "cap": {
+        "width": 6,
+        "height": 4,
+        "gap": 3
+      },
+      "shine": {
+        "x": 0.35,
+        "y": 0.4,
+        "size": 0.28,
+        "opacity": 0.55
+      }
+    },
+    "lights": {
+      "seed": 503,
+      "place": "around",
+      "strings": {
+        "top": {
+          "swagWidth": 150,
+          "minSwags": 2,
+          "sag": 38,
+          "edge": 4
+        },
+        "around": {
+          "swagWidth": 60,
+          "minSwags": 3,
+          "sag": 3.5,
+          "edge": 1.5
+        }
+      },
+      "sagGrow": 0.25,
+      "bulbSpacing": 14,
+      "minBulbs": 6,
+      "bulbDrop": 1.5,
+      "move": 0.6,
+      "grow": 0.2,
+      "bulb": {
+        "width": 2.6,
+        "height": 3.6
+      },
+      "glow": {
+        "radius": 7,
+        "opacity": 0.55,
+        "blur": 3
+      },
+      "wire": {
+        "width": 1.2,
+        "opacity": 0.5
+      }
+    },
+    "sparkles": {
+      "seed": 601,
+      "pieces": {
+        "count": [
+          20,
+          30
+        ],
+        "size": 5,
+        "area": {
+          "place": "all",
+          "depth": 1
+        }
+      },
+      "faintShare": 0.4,
+      "faintOpacity": 0.55
+    }
+  },
+  "borderFills": {
+    "candyStripes": {
+      "period": 50,
+      "angle": 45
+    },
+    "icing": {
+      "radius": 0.3,
+      "rim": 0.14,
+      "overlap": 0.06,
+      "spacing": 0.9
+    }
+  }
+}

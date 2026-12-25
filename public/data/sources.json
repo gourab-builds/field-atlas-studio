@@ -1,0 +1,12 @@
+{
+  "provider": "GeoNames",
+  "attribution": "GeoNames (Creative Commons Attribution)",
+  "downloaded_utc": "2026-12-25T05:07:08.255456+00:00",
+  "places": 172513,
+  "countries_and_territories": 252,
+  "files": [
+    "cities1000.zip",
+    "countryInfo.txt",
+    "admin1CodesASCII.txt"
+  ]
+}

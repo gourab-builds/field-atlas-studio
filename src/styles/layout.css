@@ -1,0 +1,910 @@
+.app-shell {
+  max-width: 1780px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header,
+.general-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.general-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.install-header-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.general-header-text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 7px 14px;
+  border: 1px solid rgba(146, 176, 200, 0.28);
+  border: 1px solid hsl(from rgba(146, 176, 200, 0.28) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(195, 220, 240, 0.8);
+  color: hsl(from rgba(195, 220, 240, 0.8) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  text-decoration: none;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.general-header-text-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.general-header-btn-label {
+  display: inline;
+}
+
+.general-header-btn-icon {
+  display: none;
+}
+
+.install-help-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(0, 0, 0, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.install-help-modal {
+  position: relative;
+  width: min(420px, calc(100vw - 24px));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(9, 18, 27, 0.98);
+  background: hsl(from rgba(9, 18, 27, 0.98) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+  padding: 18px 14px 14px;
+}
+
+.install-help-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 33, 47, 0.7);
+  background: hsl(from rgba(17, 33, 47, 0.7) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  color: rgba(197, 224, 241, 0.84);
+  color: hsl(from rgba(197, 224, 241, 0.84) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.install-help-modal-title {
+  margin: 0 28px 12px 0;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(214, 234, 247, 0.92);
+  color: hsl(from rgba(214, 234, 247, 0.92) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.install-help-modal-text {
+  margin: 0;
+  color: rgba(206, 230, 246, 0.9);
+  color: hsl(from rgba(206, 230, 246, 0.9) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+pre.install-help-modal-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 52vh;
+  overflow: auto;
+}
+
+.install-help-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.install-help-steps li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 10px;
+  color: rgba(206, 230, 246, 0.9);
+  color: hsl(from rgba(206, 230, 246, 0.9) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.install-help-step-icon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: rgba(17, 33, 47, 0.7);
+  background: hsl(from rgba(17, 33, 47, 0.7) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(210, 234, 248, 0.95);
+  color: hsl(from rgba(210, 234, 248, 0.95) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.install-help-step-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.install-help-emphasis {
+  font-style: normal;
+  font-weight: 700;
+  color: #dff3ff;
+  color: hsl(from #dff3ff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.brand-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand-logo {
+  width: clamp(64px, 7vw, 102px);
+  height: auto;
+  flex: 0 0 auto;
+  margin-left: auto;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.app-kicker {
+  margin: 0;
+  font-family: "Spline Sans Mono", monospace;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  opacity: 0.74;
+}
+
+.app-header h1 {
+  margin: 6px 0 6px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.35rem, 6.2vw, 4.7rem);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  color: #ecf5ff;
+  color: hsl(from #ecf5ff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  text-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.app-copy {
+  margin: 0;
+  max-width: 1000px;
+  opacity: 0.86;
+  font-size: 1rem;
+  color: #c3d4e2;
+  color: hsl(from #c3d4e2 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.app-grid {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+  /* Place inspector under the preview panel on wide screens */
+  grid-template-areas:
+    "config preview"
+    "config inspector";
+}
+
+.settings-panel,
+.preview-panel,
+.inspector-card,
+.info-panel-group {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.settings-panel {
+  grid-area: config;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ── Accordion ── */
+
+.accordion-item {
+  border-bottom: 1px solid rgba(146, 176, 200, 0.12);
+  border-bottom: 1px solid hsl(from rgba(146, 176, 200, 0.12) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  background: rgb(10 20 31 / 92%);
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-item.accordion-item--open {
+  background: rgb(10 20 31 / 92%);
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  background: transparent;
+  border: none;
+  color: rgba(195, 220, 240, 0.88);
+  color: hsl(from rgba(195, 220, 240, 0.88) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+  background: rgb(10 20 31 / 92%);
+}
+
+.accordion-header:hover {
+  color: #dff0ff;
+  color: hsl(from #dff0ff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  background: rgba(94, 174, 212, 0.07);
+  background: hsl(from rgba(94, 174, 212, 0.07) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+}
+
+.accordion-header.is-open {
+  color: #b8ecff;
+  color: hsl(from #b8ecff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.accordion-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #88b7d5;
+  color: hsl(from #88b7d5 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.accordion-label {
+  flex: 1;
+  text-align: left;
+}
+
+.accordion-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-header.is-open .accordion-chevron {
+  transform: rotate(180deg);
+  opacity: 0.9;
+}
+
+/* Collapse/expand via CSS grid trick — animates without knowing height */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  background: rgb(10 20 31 / 92%);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-body.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.accordion-body-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 14px 0;
+}
+
+.accordion-body.is-open .accordion-body-inner {
+  padding-bottom: 14px;
+}
+
+/* Hide section h2 titles on desktop — accordion headers already show them */
+@media (min-width: 769px) {
+  .accordion-body-inner > .panel-block > h2,
+  .accordion-body-inner .map-settings-theme-part > h2,
+  .accordion-body-inner .map-settings-layout-part > h2 {
+    display: none;
+  }
+}
+
+.preview-panel {
+  grid-area: preview;
+  padding: 3px;
+}
+
+.info-panel {
+  grid-area: inspector;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.app-grid {
+  grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+}
+
+@media (max-width: 980px) {
+  .app-header,
+  .general-header {
+    grid-template-columns: 1fr;
+  }
+
+  .app-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "config"
+      "preview"
+      "inspector";
+  }
+
+  .info-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .brand-logo {
+    width: 72px;
+  }
+}
+
+/* ── Install / Add to Home Screen prompt ── */
+
+.install-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(94, 174, 212, 0.28);
+  border: 1px solid hsl(from rgba(94, 174, 212, 0.28) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  background: rgba(10, 24, 36, 0.88);
+  background: hsl(from rgba(10, 24, 36, 0.88) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.84rem;
+  color: #b8d4e8;
+  color: hsl(from #b8d4e8 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.install-prompt-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.install-prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+button.install-prompt-btn {
+  width: auto;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 174, 212, 0.6);
+  border: 1px solid hsl(from rgba(94, 174, 212, 0.6) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  background: linear-gradient(
+    135deg,
+    rgba(38, 112, 158, 0.95) 0%,
+    rgba(25, 78, 115, 0.95) 100%
+  );
+  background: linear-gradient(
+    135deg,
+    hsl(from rgba(38, 112, 158, 0.95) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha) 0%,
+    hsl(from rgba(25, 78, 115, 0.95) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha) 100%
+  );
+  color: #dff3ff;
+  color: hsl(from #dff3ff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(94, 174, 212, 0.22);
+  box-shadow: 0 0 10px hsl(from rgba(94, 174, 212, 0.22) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button.install-prompt-btn:hover {
+  transform: none;
+  filter: none;
+  border-color: rgba(130, 200, 240, 0.85);
+  border-color: hsl(from rgba(130, 200, 240, 0.85) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  box-shadow: 0 0 18px rgba(94, 174, 212, 0.4);
+  box-shadow: 0 0 18px hsl(from rgba(94, 174, 212, 0.4) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+}
+
+button.install-prompt-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 174, 212, 0.22);
+  border: 1px solid hsl(from rgba(94, 174, 212, 0.22) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  background: transparent;
+  color: #6a9ab8;
+  color: hsl(from #6a9ab8 calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  box-sizing: border-box;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+button.install-prompt-dismiss:hover {
+  transform: none;
+  filter: none;
+  color: #a8cfe5;
+  color: hsl(from #a8cfe5 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  border-color: rgba(94, 174, 212, 0.45);
+  border-color: hsl(from rgba(94, 174, 212, 0.45) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  background: rgba(94, 174, 212, 0.025);
+  background: hsl(from rgba(94, 174, 212, 0.025) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+}
+
+.install-prompt-share-icon {
+  display: inline-block;
+  font-style: normal;
+  font-size: 1em;
+}
+
+.install-prompt-mobile-icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 8px;
+  width: 1.05em;
+  height: 1.05em;
+  color: currentColor;
+}
+
+.startup-location-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(6, 12, 18, 0.42);
+  background: hsl(from rgba(6, 12, 18, 0.42) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: startup-location-fadein 0.25s ease;
+}
+
+.startup-location-modal.is-closing {
+  animation: startup-location-fadeout 0.22s ease forwards;
+}
+
+.startup-location-logo-wrap {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: translateY(-18px);
+}
+
+.startup-location-logo {
+  width: 98px;
+  height: 98px;
+  animation: startup-location-logo-pop 1.05s cubic-bezier(0.24, 0.78, 0, 1);
+}
+
+.startup-location-app-name {
+  margin: 0;
+  font-family: var(--app-title-font, "Bebas Neue", sans-serif);
+  font-size: 2rem;
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  color: #ecf5ff;
+  color: hsl(from #ecf5ff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transform: translateY(10px);
+}
+
+/* Campaign strip at the top of the startup window, in the campaign's colors
+   (--campaign-* are set inline from its main theme). */
+.campaign-intro {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--campaign-accent) 60%, transparent);
+  border-radius: 12px;
+  background: var(--campaign-bg);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--campaign-accent) 28%, transparent);
+  text-align: center;
+}
+
+.campaign-intro-title {
+  margin: 0;
+  color: var(--campaign-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.campaign-intro-hint {
+  margin: 0;
+  color: color-mix(in srgb, var(--campaign-text) 70%, transparent);
+  font-size: 0.78rem;
+}
+
+.campaign-intro-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--campaign-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campaign-intro-switch input:checked + .theme-switch-track {
+  background: var(--campaign-accent);
+}
+
+.startup-location-card {
+  width: min(360px, calc(100% - 16px));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(9, 18, 27, 0.98);
+  background: hsl(from rgba(9, 18, 27, 0.98) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+  padding: 12px;
+  display: grid;
+  /* Never wider than the card, however long a place name is. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.startup-location-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.startup-location-title {
+  margin: 0;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(214, 234, 247, 0.92);
+  color: hsl(from rgba(214, 234, 247, 0.92) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.startup-location-input-wrap {
+  position: relative;
+}
+
+.startup-location-input.is-busy {
+  padding-right: 38px;
+}
+
+.startup-location-spinner {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: flex;
+  margin-top: -8px;
+  color: rgba(183, 215, 235, 0.7);
+  color: hsl(from rgba(183, 215, 235, 0.7) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  pointer-events: none;
+}
+
+.startup-location-spinner svg {
+  width: 16px;
+  height: 16px;
+}
+
+.startup-location-input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(23, 42, 59, 0.92);
+  background: hsl(from rgba(23, 42, 59, 0.92) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  color: #e8f4ff;
+  color: hsl(from #e8f4ff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 16px;
+  padding: 0 12px;
+  outline: none;
+}
+
+.startup-location-input:focus {
+  border-color: rgba(112, 184, 222, 0.8);
+  border-color: hsl(from rgba(112, 184, 222, 0.8) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  box-shadow: 0 0 0 2px rgba(75, 149, 186, 0.22);
+  box-shadow: 0 0 0 2px hsl(from rgba(75, 149, 186, 0.22) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+}
+
+.startup-location-suggestions {
+  margin: -2px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(9, 18, 27, 0.96);
+  background: hsl(from rgba(9, 18, 27, 0.96) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  max-height: 176px;
+  overflow-y: auto;
+}
+
+.startup-location-suggestion {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid rgba(146, 176, 200, 0.14);
+  border-bottom: 1px solid hsl(from rgba(146, 176, 200, 0.14) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  background: transparent;
+  color: rgba(220, 236, 247, 0.9);
+  color: hsl(from rgba(220, 236, 247, 0.9) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  text-align: left;
+  padding: 10px 11px;
+  justify-content: flex-start;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+}
+
+.startup-location-suggestion:last-child {
+  border-bottom: none;
+}
+
+.startup-location-suggestion-status {
+  margin: 0;
+  padding: 10px 11px;
+  font-size: 0.72rem;
+  color: rgba(180, 205, 225, 0.7);
+  color: hsl(from rgba(180, 205, 225, 0.7) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.startup-location-action {
+  min-height: 46px;
+  border-radius: 10px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+}
+
+.startup-location-action--geo {
+  background: rgba(20, 41, 57, 0.95);
+  background: hsl(from rgba(20, 41, 57, 0.95) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  border-color: rgba(146, 176, 200, 0.26);
+  border-color: hsl(from rgba(146, 176, 200, 0.26) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  color: rgba(214, 234, 247, 0.92);
+  color: hsl(from rgba(214, 234, 247, 0.92) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.startup-location-action--geo svg {
+  width: 17px;
+  height: 17px;
+}
+
+.startup-location-action--confirm {
+  background: linear-gradient(135deg, #1a6f8c, #2f8eaf);
+  background: linear-gradient(135deg, hsl(from #1a6f8c calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha), hsl(from #2f8eaf calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha));
+  color: #f4fbff;
+  color: hsl(from #f4fbff var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+/* Same green as the app's active / save buttons: pin, place, arrow. */
+.startup-location-action--continue {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, rgba(24, 58, 45, 0.98), rgba(38, 86, 66, 0.98));
+  background: linear-gradient(135deg, hsl(from rgba(24, 58, 45, 0.98) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha), hsl(from rgba(38, 86, 66, 0.98) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha));
+  border-color: rgba(143, 215, 175, 0.6);
+  border-color: hsl(from rgba(143, 215, 175, 0.6) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
+  color: #d6f3e2;
+  color: hsl(from #d6f3e2 var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
+  box-shadow: inset 0 1px 0 rgba(214, 243, 226, 0.08),
+    0 2px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 hsl(from rgba(214, 243, 226, 0.08) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha),
+    0 2px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.startup-location-action--continue:hover,
+.startup-location-action--continue:focus-visible {
+  border-color: rgba(143, 215, 175, 0.95);
+  border-color: hsl(from rgba(143, 215, 175, 0.95) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(214, 243, 226, 0.12),
+    0 0 16px rgba(143, 215, 175, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 hsl(from rgba(214, 243, 226, 0.12) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha),
+    0 0 16px hsl(from rgba(143, 215, 175, 0.22) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.startup-location-continue-text {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.startup-location-continue-pin,
+.startup-location-continue-arrow {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: #8fd7af;
+  color: hsl(from #8fd7af var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
+}
+
+.startup-location-continue-arrow {
+  transition: transform 0.15s ease;
+}
+
+.startup-location-action--continue:hover .startup-location-continue-arrow {
+  transform: translateX(3px);
+}
+
+.startup-location-error {
+  margin: 0;
+  color: #ffb3a4;
+  font-size: 0.72rem;
+  font-family: "Spline Sans Mono", monospace;
+}
+
+@keyframes startup-location-fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes startup-location-fadeout {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes startup-location-logo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) rotate(-7deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* "Don't show again" under the startup window buttons. */
+.startup-location-hide {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: rgba(180, 205, 225, 0.8);
+  color: hsl(from rgba(180, 205, 225, 0.8) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  cursor: pointer;
+}
+
+
+/* The place name stands out from the uppercase button text. A long one moves
+   to its own line and is shortened only when it doesn't fit there either. */
+.startup-location-place {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}

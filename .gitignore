@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+
+# Test and coverage output
+coverage/
+*.lcov
+
+# Caches
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/commit-instructions.md
+
+# Local updates announcement file for development
+updates.json
+
+# Made by scripts/theme-preview.ts on dev, build, typecheck and test
+src/data/themePreviews.generated.json
+
+# ignore agent setting files
+.claude/
+
+# Keep visual assets; ignore documentation files
+/docs/*
+!/docs/images/
+!/docs/images/**
+
+.local-tools/
+.local-data/
+.upstream-assets/
+.upstream-history/
+!.env.example
+
+!public/updates.json

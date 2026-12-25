@@ -1,0 +1,82 @@
+{
+  "themes": {
+    "winter-frost": {
+      "name": "Winter Frost",
+      "description": "Ice blue waterways and luminous winter roads.",
+      "ui": {
+        "bg": "#10253C",
+        "text": "#D8EFFF"
+      },
+      "map": {
+        "land": "#10253C",
+        "landcover": "#1E3D43",
+        "water": "#284B6A",
+        "waterway": "#284B6A",
+        "parks": "#1E3D43",
+        "buildings": "#7598AF",
+        "aeroway": "#7598AF",
+        "rail": "#7598AF",
+        "roads": {
+          "major": "#D8EFFF",
+          "minor_high": "#D8EFFF",
+          "minor_mid": "#7598AF",
+          "minor_low": "#7598AF",
+          "path": "#7598AF",
+          "outline": "#10253C"
+        }
+      }
+    },
+    "winter-pine": {
+      "name": "Pine & Copper",
+      "description": "Evergreen landscape with warm copper streets.",
+      "ui": {
+        "bg": "#18352E",
+        "text": "#EAC38A"
+      },
+      "map": {
+        "land": "#18352E",
+        "landcover": "#27483A",
+        "water": "#315E66",
+        "waterway": "#315E66",
+        "parks": "#27483A",
+        "buildings": "#9FAD87",
+        "aeroway": "#9FAD87",
+        "rail": "#9FAD87",
+        "roads": {
+          "major": "#EAC38A",
+          "minor_high": "#EAC38A",
+          "minor_mid": "#9FAD87",
+          "minor_low": "#9FAD87",
+          "path": "#9FAD87",
+          "outline": "#18352E"
+        }
+      }
+    },
+    "winter-berry": {
+      "name": "Winter Berry",
+      "description": "Cranberry with ivory and muted pink.",
+      "ui": {
+        "bg": "#4D2037",
+        "text": "#FFF2DB"
+      },
+      "map": {
+        "land": "#4D2037",
+        "landcover": "#613B4D",
+        "water": "#744258",
+        "waterway": "#744258",
+        "parks": "#613B4D",
+        "buildings": "#CDA0AD",
+        "aeroway": "#CDA0AD",
+        "rail": "#CDA0AD",
+        "roads": {
+          "major": "#FFF2DB",
+          "minor_high": "#FFF2DB",
+          "minor_mid": "#CDA0AD",
+          "minor_low": "#CDA0AD",
+          "path": "#CDA0AD",
+          "outline": "#4D2037"
+        }
+      }
+    }
+  }
+}

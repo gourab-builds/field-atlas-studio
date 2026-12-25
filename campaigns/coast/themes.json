@@ -1,0 +1,82 @@
+{
+  "themes": {
+    "coastal-neon": {
+      "name": "Coastal Neon",
+      "description": "Vivid cyan water and sunset pink streets.",
+      "ui": {
+        "bg": "#17162F",
+        "text": "#FF80A8"
+      },
+      "map": {
+        "land": "#17162F",
+        "landcover": "#244E55",
+        "water": "#269DB0",
+        "waterway": "#269DB0",
+        "parks": "#244E55",
+        "buildings": "#9973C9",
+        "aeroway": "#9973C9",
+        "rail": "#9973C9",
+        "roads": {
+          "major": "#FF80A8",
+          "minor_high": "#FF80A8",
+          "minor_mid": "#9973C9",
+          "minor_low": "#9973C9",
+          "path": "#9973C9",
+          "outline": "#17162F"
+        }
+      }
+    },
+    "coastal-sunrise": {
+      "name": "Coastal Sunrise",
+      "description": "Soft peach, aqua and coral.",
+      "ui": {
+        "bg": "#F8E0D0",
+        "text": "#AF5360"
+      },
+      "map": {
+        "land": "#F8E0D0",
+        "landcover": "#B9C6A1",
+        "water": "#94D9D9",
+        "waterway": "#94D9D9",
+        "parks": "#B9C6A1",
+        "buildings": "#C99692",
+        "aeroway": "#C99692",
+        "rail": "#C99692",
+        "roads": {
+          "major": "#AF5360",
+          "minor_high": "#AF5360",
+          "minor_mid": "#C99692",
+          "minor_low": "#C99692",
+          "path": "#C99692",
+          "outline": "#F8E0D0"
+        }
+      }
+    },
+    "coastal-night": {
+      "name": "Midnight Coast",
+      "description": "Deep ocean blue with bright aqua highlights.",
+      "ui": {
+        "bg": "#0A2030",
+        "text": "#8FE7D4"
+      },
+      "map": {
+        "land": "#0A2030",
+        "landcover": "#244C43",
+        "water": "#14536D",
+        "waterway": "#14536D",
+        "parks": "#244C43",
+        "buildings": "#5C8594",
+        "aeroway": "#5C8594",
+        "rail": "#5C8594",
+        "roads": {
+          "major": "#8FE7D4",
+          "minor_high": "#8FE7D4",
+          "minor_mid": "#5C8594",
+          "minor_low": "#5C8594",
+          "path": "#5C8594",
+          "outline": "#0A2030"
+        }
+      }
+    }
+  }
+}

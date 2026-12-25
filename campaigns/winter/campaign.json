@@ -1,0 +1,27 @@
+{
+  "name": "Winter Collection",
+  "themes": [
+    "winter-frost",
+    "winter-pine",
+    "winter-berry"
+  ],
+  "fonts": [
+    "Mountains of Christmas"
+  ],
+  "defaultTheme": "winter-frost",
+  "endsAt": "2000-01-01",
+  "themeSettings": {
+    "winter-frost": {
+      "decoration": "snow",
+      "showBorder": true
+    },
+    "winter-pine": {
+      "decoration": "snow",
+      "showBorder": true
+    },
+    "winter-berry": {
+      "decoration": "snow",
+      "showBorder": true
+    }
+  }
+}

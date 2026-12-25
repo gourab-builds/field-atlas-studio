@@ -1,0 +1,27 @@
+{
+  "name": "Coastal Nights",
+  "themes": [
+    "coastal-neon",
+    "coastal-sunrise",
+    "coastal-night"
+  ],
+  "fonts": [
+    "Orbitron"
+  ],
+  "defaultTheme": "coastal-neon",
+  "endsAt": "2000-01-01",
+  "themeSettings": {
+    "coastal-neon": {
+      "decoration": "sparkles",
+      "showBorder": true
+    },
+    "coastal-sunrise": {
+      "decoration": "sparkles",
+      "showBorder": true
+    },
+    "coastal-night": {
+      "decoration": "sparkles",
+      "showBorder": true
+    }
+  }
+}

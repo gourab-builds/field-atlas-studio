@@ -1,0 +1,2 @@
+# Field Atlas Studio
+Local-first custom map poster creator based on Terraink, AGPL-3.0. Map data from OpenStreetMap, OpenMapTiles and OpenFreeMap, search data from GeoNames.
