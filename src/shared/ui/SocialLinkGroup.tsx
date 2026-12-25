@@ -22,7 +22,7 @@ export default function SocialLinkGroup({ variant }: SocialLinkGroupProps) {
     variant === "header" ? "desktop-header-social" : "mobile-export-social-links";
 
   return (
-    <div className={rootClassName} aria-label={t("shell.social.projectLinks")}>
+    <div className={rootClassName} role="group" aria-label={t("shell.social.projectLinks")}>
       {repoUrl ? (
         <a
           className="general-header-social-btn general-header-social-btn--github"

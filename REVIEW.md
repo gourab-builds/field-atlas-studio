@@ -1,6 +1,6 @@
 # Release readiness review — 2026-12-25
 
-Local production release prepared on macOS; not yet published.
+Initial production release prepared on macOS and published at [Field Atlas Studio](https://field-atlas-studio.pages.dev/). The notes below distinguish original release checks from later improvements.
 
 ## Verification performed
 
@@ -12,7 +12,7 @@ Local production release prepared on macOS; not yet published.
 - Opened real Safari on this Mac: Paris rendered, Terracotta applied, print PNG downloaded at 2451×3467. Chromium-based in-app browser verified 320×568, 390×844, 768×1024, 1024×768 and 1440×900; no page-wide horizontal overflow. Repaired drawer state during mobile-to-desktop resize.
 - Actual generated exports: 1080×1080 PNG and 3840×2160 PNG; final 1080×1080 PDF (embedded image dimensions confirmed) and 1080×1080 RSVG (23 layer groups, valid XML). Sample files retained privately.
 - Browser verified with restrictive production-equivalent CSP: rendered actual Rio map, local search, news, settings and PDF/RSVG exports. No console errors in sampled logs; MapLibre can report an internal canvas-size warning, with preview auto-fitting correctly. Supersampled preview size is bounded and background ghost snapshots downscaled/throttled to improve GPU performance.
-- Clean local Git repository separate from upstream history, source archive offered in About, no configured account secrets or API keys required, no analytics loading, no public push.
+- Clean local Git repository separate from upstream history, source archive offered in About, no configured account secrets or API keys required, no analytics loading at initial review; source subsequently published on GitHub.
 
 ## Known boundaries
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { OPEN_ANALYTICS_PREFERENCES } from "@/core/analytics/consent";
 import { Trans, useTranslation } from "react-i18next";
 import {
   APP_VERSION,
@@ -88,6 +89,8 @@ export default function FooterNote() {
           )}
           {hasLegalLinks && " | "}
           <a className="source-link" href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy & data</a>
+          <span className="atlas-analytics-separator" aria-hidden="true">·</span>
+          <button id="analytics-preferences-link" type="button" className="source-link atlas-analytics-preferences-link" aria-controls="analytics-preferences-panel" onClick={() => window.dispatchEvent(new Event(OPEN_ANALYTICS_PREFERENCES))}>Analytics preferences</button>
         </p>
       </div>
 
@@ -114,6 +117,7 @@ export default function FooterNote() {
                 <a
                   className="source-link"
                   href="https://www.openstreetmap.org/copyright"
+                  aria-label="OpenStreetMap copyright and map data attribution"
                   target="_blank"
                   rel="noreferrer"
                 />

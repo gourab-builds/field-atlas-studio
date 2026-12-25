@@ -84,7 +84,9 @@ export default function PreviewPanel() {
   const [isEditing, setIsEditing] = useState(false);
   const [mapBearing, setMapBearing] = useState(0);
   const [isRotationEnabled, setIsRotationEnabled] = useState(false);
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)").matches,
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;

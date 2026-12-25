@@ -1,2 +1,17 @@
 # Field Atlas Studio
-Local-first custom map poster creator based on Terraink, AGPL-3.0. Map data from OpenStreetMap, OpenMapTiles and OpenFreeMap, search data from GeoNames.
+
+> Local-first custom map poster and wallpaper editor based on Terraink, licensed AGPL-3.0-or-later.
+
+Explore worldwide Web Mercator maps, search populated places or enter coordinates, customize themes, colors, text, layouts and map layers, add markers or import GPX routes. Export PNG, print PDF or layered raster SVG (RSVG); RSVG is not raw vector geometry. No account is needed.
+
+Map tiles come from OpenFreeMap/OpenMapTiles using OpenStreetMap data. Place search uses the locally bundled GeoNames index. Uncached map imagery requires an internet connection. Browser support for JavaScript and WebGL is required for the interactive editor.
+
+## Public resources
+
+- [Map poster editor](https://field-atlas-studio.pages.dev/)
+- [Privacy and data](https://field-atlas-studio.pages.dev/privacy)
+- [Source code, feature documentation and setup](https://github.com/gourab-builds/field-atlas-studio)
+- [Map data attribution and rights](https://www.openstreetmap.org/copyright)
+- [AGPL-3.0 license](https://field-atlas-studio.pages.dev/licenses/AGPL-3.0.txt)
+
+Derived from [Terraink](https://github.com/yousifamanuel/terraink), originally written by Yousuf Amanuel. No affiliation with Terraink is claimed.

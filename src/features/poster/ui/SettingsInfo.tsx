@@ -34,7 +34,7 @@ export default function SettingsInfo({
   return (
     <section className="settings-info-card" data-expanded={expanded} aria-label={t("poster.info.ariaLabel")}>
       <div className="studio-summary-heading">
-        <h3 className="settings-info-title">{t("poster.info.title")}</h3>
+        <h2 className="settings-info-title">{t("poster.info.title")}</h2>
         <button className="studio-summary-toggle" type="button" aria-label={t("poster.info.title")} aria-expanded={expanded} aria-controls={detailsId} onClick={() => setExpanded(v => !v)}><ChevronDownIcon /></button>
       </div>
       <dl id={detailsId} className="settings-info-list">

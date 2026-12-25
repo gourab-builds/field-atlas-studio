@@ -1,0 +1,101 @@
+name: Website quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Audit the public production URL instead of the checked-out build
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AUDIT_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        if: env.AUDIT_LIVE != 'true'
+        with:
+          bun-version: 1.5.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      # The existing Checks workflow runs tests, typecheck, translation checks,
+      # and the source archive build. Build here again only to audit this commit.
+      - name: Build production preview
+        if: env.AUDIT_LIVE != 'true'
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+      - name: Audit mobile and desktop
+        id: audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p quality-reports
+          if [[ "$AUDIT_LIVE" == "true" ]]; then
+            url="https://field-atlas-studio.pages.dev/"
+          else
+            url="http://127.0.0.1:7200/"
+            python3 scripts/serve-local.py 7200 > quality-reports/preview.log 2>&1 &
+            preview_pid=$!
+            trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+            curl --retry 10 --retry-connrefused --retry-delay 1 --fail --silent "$url" > /dev/null
+          fi
+          printf '%s\n' "$url" > quality-reports/target.txt
+          export CHROME_PATH="$(command -v google-chrome)"
+          for profile in mobile desktop; do
+            flags=()
+            if [[ "$profile" == "desktop" ]]; then flags+=(--preset=desktop); fi
+            if ! npm exec --yes --package=lighthouse@13.9.1 -- lighthouse "$url" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless --disable-dev-shm-usage" \
+              --output=json --output=html --output-path="quality-reports/$profile" \
+              --quiet "${flags[@]}"; then
+              echo "::warning::Lighthouse $profile audit could not complete; see reports."
+              printf '%s\n' "Audit did not complete" > "quality-reports/$profile-error.txt"
+            fi
+          done
+      - name: Summarize real audit scores
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          reports = Path("quality-reports")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("## Lighthouse website quality\n\n")
+              target = reports / "target.txt"
+              out.write(f"Target: {target.read_text().strip() if target.exists() else 'Audit not started'}\n\n")
+              out.write("| Profile | Performance | Accessibility | Best practices | SEO |\n|---|---:|---:|---:|---:|\n")
+              for profile in ("mobile", "desktop"):
+                  try:
+                      if (reports / f"{profile}-error.txt").exists():
+                          raise ValueError("Audit did not complete")
+                      data = json.loads((reports / f"{profile}.report.json").read_text())
+                      if data.get("runtimeError"):
+                          raise ValueError("Lighthouse runtime error")
+                      scores = [data["categories"][category].get("score") for category in ("performance", "accessibility", "best-practices", "seo")]
+                      values = [str(round(score * 100)) if score is not None else "Unavailable" for score in scores]
+                  except (OSError, ValueError, KeyError, TypeError):
+                      values = ["Unavailable"] * 4
+                  out.write(f"| {profile.title()} | " + " | ".join(values) + " |\n")
+              out.write("\nScores are lab measurements, not Google ranking or field data. Local preview results are not production measurements. Performance scores vary with runner load and map tile availability. Reports are informational and do not enforce score thresholds. Commit validation is handled separately by the Checks workflow.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-quality-reports
+          path: quality-reports/
+          if-no-files-found: ignore
+          retention-days: 14

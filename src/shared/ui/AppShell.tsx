@@ -8,6 +8,7 @@ import {
 import GeneralHeader from "@/shared/ui/GeneralHeader";
 import DesktopNavBar from "@/shared/ui/DesktopNavBar";
 import FooterNote from "@/shared/ui/FooterNote";
+import AnalyticsConsent from "@/shared/ui/AnalyticsConsent";
 import PreviewPanel from "@/features/poster/ui/PreviewPanel";
 import MobileNavBar, { type MobileTab } from "@/shared/ui/MobileNavBar";
 import {
@@ -116,7 +117,9 @@ export default function AppShell() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobileLocationRowVisible, setMobileLocationRowVisible] =
     useState(true);
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)").matches,
+  );
 
   // Desktop state
   const [desktopTab, setDesktopTab] = useState<MobileTab>("theme");
@@ -209,11 +212,12 @@ export default function AppShell() {
     };
 
     if ("requestIdleCallback" in window) {
-      const idleId = window.requestIdleCallback(preload, { timeout: 2000 });
+      // Optional inspector prefetch must not interrupt a busy first map render.
+      const idleId = window.requestIdleCallback(preload);
       return () => window.cancelIdleCallback(idleId);
     }
 
-    const timer = setTimeout(preload, 300);
+    const timer = setTimeout(preload, 2000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -420,6 +424,7 @@ export default function AppShell() {
       ) : null}
 
       <FooterNote />
+      <AnalyticsConsent />
       {newsOpen && news.releases.length > 0 ? (
         <Suspense fallback={null}>
           <NewsModal releases={news.releases} onClose={() => setNewsOpen(false)} />

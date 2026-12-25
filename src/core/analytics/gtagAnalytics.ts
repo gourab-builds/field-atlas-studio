@@ -1,10 +1,9 @@
 /**
  * Minimal GA4 event wrapper.
  *
- * The gtag loader lives in index.html; this is the single place app code
- * emits events, so features go through core/services rather than touching
- * window.gtag directly. Fails silently — analytics must never break the app
- * (and gtag itself may be absent when blocked).
+ * Inherited feature telemetry is deliberately disabled. The separate public
+ * consent controller counts only canonical page views, without collecting any
+ * map searches, locations, designs, feature events or user properties.
  */
 type AnalyticsParams = Record<string, string | number | boolean>;
 

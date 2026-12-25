@@ -25,7 +25,7 @@ Map images are often generic, low-resolution, or difficult to customize. Field A
 | Personal details | Add custom markers, import static SVG or raster marker artwork, and import GPX routes with adjustable styling and endpoints. |
 | Export | Download PNG, print PDF, or layered raster SVG (RSVG); social and wallpaper presets include exact pixel dimensions. |
 | Responsive workspace | Modern, keyboard-accessible controls, separate desktop/mobile editors, local preferences and reduced-motion support. |
-| Local-first | No login, database, analytics, paid API key or account required. Local search and recently viewed tile caching; fresh uncached map areas need Internet access. |
+| Local-first | No login, database, paid API key or account required. Optional, consent-only page-view analytics on the public deployment; no editor telemetry. Local search and recently viewed tile caching; fresh uncached map areas need Internet access. |
 
 ## Technology
 
@@ -55,7 +55,9 @@ bun run i18n:check
 bun run build
 ```
 
-The release was tested with 40 automated unit tests and manual browser checks covering local search, map rendering, themes, effects, layouts, typography, color controls, markers, GPX import, preferences, and actual PNG, PDF and RSVG exports. See [REVIEW.md](REVIEW.md) for known boundaries and the detailed release review.
+The release was tested with automated unit tests and manual browser checks covering local search, map rendering, themes, effects, layouts, typography, color controls, markers, GPX import, preferences, and actual PNG, PDF and RSVG exports. See [REVIEW.md](REVIEW.md) for known boundaries and the detailed release review.
+
+The Checks workflow validates the code on pushes and pull requests. The [Website quality workflow](https://github.com/gourab-builds/field-atlas-studio/actions/workflows/quality.yml) runs Lighthouse on mobile and desktop against a production preview, with an optional manual run against the live website. Each run publishes its measured scores and report artifacts. These are informational lab checks, not search-engine rankings or real-user performance measurements.
 
 ## Deployment
 

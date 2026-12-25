@@ -15,6 +15,8 @@ export default function GeneralHeader({ onAboutOpen }: GeneralHeaderProps) {
       <div className="desktop-brand">
         <img
           className="desktop-brand-logo brand-logo"
+          width={512}
+          height={512}
           src={logo}
           alt={t("shell.header.logoAlt")}
         />
