@@ -1,3 +1,4 @@
+import { LuCircleOff, LuCloudSnow, LuSnowflake, LuMountainSnow, LuCircle, LuLightbulb, LuSparkles, LuSquare, LuGrid2X2, LuWaves } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { useCampaignSwitch } from "@/features/campaigns/application/useCampaignSwitch";
@@ -13,6 +14,8 @@ import { BORDER_FILLS, DECORATIONS, type BorderFillId } from "../domain/types";
 /** Most swatches a campaign card shows. */
 const MAX_SWATCHES = 8;
 /** Shuffle seeds are picked from 1 to this number. */
+const decoIcons = { none: LuCircleOff, snow: LuCloudSnow, snowflakes: LuSnowflake, snowCap: LuMountainSnow, baubles: LuCircle, lights: LuLightbulb, sparkles: LuSparkles } as const;
+const fillIcons = { plain: LuSquare, candyStripes: LuGrid2X2, icing: LuWaves } as const;
 const MAX_SHUFFLE_SEED = 1_000_000;
 const { density, size } = DECORATION_CONTROLS;
 
@@ -70,10 +73,7 @@ export default function EffectsSection() {
           label={t("effects.decoration")}
           value={form.decoration}
           columns={3}
-          options={DECORATIONS.map((decoration) => ({
-            value: decoration,
-            label: t(`effects.decorations.${decoration}`),
-          }))}
+          options={DECORATIONS.map((decoration) => { const Icon = decoIcons[decoration]; return { value: decoration, label: t(`effects.decorations.${decoration}`), icon: <Icon /> }; })}
           onChange={(value) => dispatch({ type: "SET_FIELD", name: "decoration", value })}
         />
         <button
@@ -130,10 +130,7 @@ export default function EffectsSection() {
         <SegmentedControl
           label={t("poster.typography.borderFill")}
           value={form.showBorder ? form.borderFill : "plain"}
-          options={BORDER_FILLS.map((fill) => ({
-            value: fill,
-            label: t(`poster.typography.fill.${fill}`),
-          }))}
+          options={BORDER_FILLS.map((fill) => { const Icon = fillIcons[fill]; return { value: fill, label: t(`poster.typography.fill.${fill}`), icon: <Icon /> }; })}
           onChange={setBorderFill}
         />
       </div>

@@ -75,6 +75,7 @@ export default function SliderField({
         <input
           className={`distance-slider slider-field-input${trackBackground ? " has-track" : ""}`}
           type="range"
+          aria-label={label}
           min={min}
           max={max}
           step={step}

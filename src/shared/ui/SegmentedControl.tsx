@@ -1,6 +1,7 @@
 interface SegmentedOption<T extends string> {
   value: T;
   label: string;
+  icon?: React.ReactNode;
 }
 
 interface SegmentedControlProps<T extends string> {
@@ -33,16 +34,30 @@ export default function SegmentedControl<T extends string>({
         className="segmented-control-buttons"
         style={{ gridTemplateColumns: `repeat(${columns ?? options.length}, minmax(0, 1fr))` }}
       >
-        {options.map((option) => (
+        {options.map((option, index) => (
           <button
             key={option.value}
             type="button"
             role="radio"
             aria-checked={value === option.value}
+            tabIndex={value === option.value ? 0 : -1}
+            onKeyDown={(event) => {
+              let next = index;
+              if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % options.length;
+              else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + options.length - 1) % options.length;
+              else if (event.key === "Home") next = 0;
+              else if (event.key === "End") next = options.length - 1;
+              else return;
+              event.preventDefault();
+              onChange(options[next].value);
+              const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button");
+              buttons?.[next]?.focus();
+            }}
             className={`segmented-control-btn${value === option.value ? " is-active" : ""}`}
             onClick={() => onChange(option.value)}
           >
-            {option.label}
+            {option.icon && <span className="inspector-option-icon" aria-hidden="true">{option.icon}</span>}
+            <span className="inspector-option-label">{option.label}</span>
           </button>
         ))}
       </div>

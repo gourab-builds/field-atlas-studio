@@ -191,6 +191,9 @@ export default function ThemeSummarySection({
       <AppThemeFollowSwitch />
       <div className="theme-summary-head">
         <div className="theme-summary-copy">
+          <div className="inspector-current-palette" aria-hidden="true">
+            {(selectedThemeOption.preview ?? selectedThemeOption.palette ?? []).slice(0, 5).map((color, index) => <i key={index} style={{backgroundColor:color}} />)}
+          </div>
           <p className="theme-summary-label">
             {t("theme.summary.themeLabel")} <span className="theme-summary-label-name">{selectedThemeOption.name}</span>
           </p>
@@ -250,7 +253,7 @@ export default function ThemeSummarySection({
         </section>
       ) : null}
 
-      {isAll ? (
+      {isAll && savedThemes.length > 0 ? (
         <section className="theme-section theme-section--saved">
           <h3 className="theme-section-heading">{t("theme.summary.savedThemes")}</h3>
           {savedThemes.length === 0 ? (

@@ -90,6 +90,7 @@ function SettingsDrawer({
           {...handleProps}
         />
         <button className="atlas-drawer-close" type="button" aria-label={t("shell.common.close")} onClick={onClose}><CloseIcon /></button>
+        <div className="inspector-mobile-heading"><span>{t("shell.nav.sections")}</span><h2>{t(`shell.nav.${mobileTab}`)}</h2></div>
         <div className="mobile-drawer-content">
           <SettingsPanel mobileTab={mobileTab} activeTab={mobileTab} />
         </div>
@@ -119,6 +120,11 @@ export default function AppShell() {
 
   // Desktop state
   const [desktopTab, setDesktopTab] = useState<MobileTab>("theme");
+  const desktopInspectorRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const inspector = desktopInspectorRef.current;
+    if (inspector) inspector.scrollTop = 0;
+  }, [desktopTab]);
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(false);
   const previousPosterRect = useRef<DOMRect | null>(null);
   const posterMotion = useRef<Animation | null>(null);
@@ -361,6 +367,7 @@ export default function AppShell() {
 
       <div className="desktop-left-panel">
         <div
+          ref={desktopInspectorRef}
           className={`desktop-settings-slide${desktopPanelOpen ? " is-open" : ""}`}
           aria-hidden={!desktopPanelOpen}
         >
