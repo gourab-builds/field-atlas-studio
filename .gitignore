@@ -57,3 +57,5 @@ src/data/themePreviews.generated.json
 !.env.example
 
 !public/updates.json
+
+.wrangler/

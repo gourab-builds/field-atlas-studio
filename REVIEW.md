@@ -21,3 +21,7 @@ Local production release prepared on macOS; not yet published.
 - Worldwide map imagery/data is fetched from an independent third-party tile provider; recent tile caching is limited. The complete planet is not installed locally. The app has no guaranteed map-provider uptime or data freshness SLA.
 - Large print exports are bounded by safe canvas limits. RSVG is layered raster content inside SVG, not raw vector geometry.
 - Dependency audit and functional review are not a comprehensive security certification. Recheck dependencies and configuration when publicly deploying, then test the real production URL.
+
+## Publication candidate — December 25, 2026
+
+The updated inspector includes keyboard-operable segmented controls, compact palette/layout previews, consistent switches, sliders, marker and GPX route controls, and responsive mobile grids. Verified actual theme changes, effect selection, typography edits, layer switching, add-marker flow, imported GPX route (2.19 km), route style selection, settings dialog, and an exact 1080×1080 PNG export. Public deployment includes canonical URL, sitemap, share metadata, dependency audit, a restrictive content security policy and corresponding-source archive. Explicitly marked upcoming manual route drawing and selected future preference options remain outside the active feature set.

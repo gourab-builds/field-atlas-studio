@@ -1,4 +1,4 @@
-const CACHE_NAME = "field-atlas-static-v3";
+const CACHE_NAME = "field-atlas-static-v4";
 const TILE_CACHE_NAME = "field-atlas-tiles-v2";
 const TILE_ORIGINS = ["https://tiles.openfreemap.org"];
 const APP_SHELL_ASSETS = [
@@ -84,7 +84,20 @@ self.addEventListener("fetch", (event) => {
   const isNavigation = request.mode === "navigate";
 
   if (isNavigation) {
-    event.respondWith(fetch(request).catch(() => caches.match("/index.html")));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok && (url.pathname === "/" || url.pathname === "/index.html")) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put("/index.html", response.clone());
+        }
+        return response;
+      } catch (error) {
+        const saved = await caches.match("/index.html");
+        if (saved) return saved;
+        throw error;
+      }
+    })());
     return;
   }
 
@@ -93,8 +106,10 @@ self.addEventListener("fetch", (event) => {
       const cached=await cache.match(request);
       // App assets have content-hashed names; saving visited assets permits
       // repeat use when offline. Always revalidate local app config and news.
-      if(cached && url.pathname.startsWith("/assets/")) return cached;
-      try {const result=await fetch(request);if(result.ok&&url.pathname.startsWith("/assets/"))await cache.put(request,result.clone());return result;}
+      const immutable = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$/i.test(url.pathname);
+      const localIndex = url.pathname === "/data/cities.json.gz";
+      if(cached && immutable) return cached;
+      try {const result=await fetch(request);if(result.ok&&(url.pathname.startsWith("/assets/")||localIndex))await cache.put(request,result.clone());return result;}
       catch(error){if(cached)return cached;throw error;}
     }),
   );

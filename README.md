@@ -1,47 +1,74 @@
 # Field Atlas Studio
 
-A local-first map poster editor for designing personalized city and landscape prints using real geographic data. Search a city, pick a palette, customize the map and typography, add markers or a GPX route, and export your own artwork.
+**Create personal map art from real places.** An interactive, local-first cartographic editor for custom city maps, print posters and wallpapers, with complete control over how your map looks.
 
-## Open on macOS
+[**Open Field Atlas Studio →**](https://field-atlas-studio.pages.dev/)
 
-Double-click **Open Field Atlas Studio.command**. It starts the production build on `http://127.0.0.1:7200` in your browser. Keep the Terminal window open while using it. If the app is already running, the launcher reuses it. No account, paid API key, or database is required.
+[![Build checks](https://github.com/gourab-builds/field-atlas-studio/actions/workflows/checks.yml/badge.svg)](https://github.com/gourab-builds/field-atlas-studio/actions/workflows/checks.yml)
+[![License: AGPL v3+](https://img.shields.io/badge/License-AGPL--3.0%2B-428540)](LICENSE)
+
+<p align="center">
+  <img src="docs/images/tokyo-example.jpg" width="480" alt="A custom green and copper Tokyo map poster created in Field Atlas Studio">
+</p>
+<p align="center"><em>Example artwork: Tokyo, Japan. Map data © OpenStreetMap contributors; tiles from OpenFreeMap and OpenMapTiles.</em></p>
+
+## Why Field Atlas Studio?
+
+Map images are often generic, low-resolution, or difficult to customize. Field Atlas Studio makes it possible to turn a meaningful location into an original piece of artwork without relying on a drawing app, paid map API, account, or an external poster-generation service. The source is available for self-hosting and local use.
 
 ## Features
 
-- Worldwide interactive vector maps, with a local searchable index of 172,513 places and coordinate search.
-- Preset and custom palettes, seasonal effects, map layers, colors, borders, glow, brightness and contrast.
-- Print, social, wallpaper and custom poster layouts; customizable title, subtitle, coordinates, font, alignment and divider.
-- Draggable map markers, custom marker uploads and GPX route imports.
-- PNG, print PDF and layered raster SVG (RSVG) exports; exact pixel dimensions for supported social/wallpaper sizes.
-- Responsive mobile and desktop editor, local preferences, multilingual interface and limited offline tile caching.
+| Feature | What you can do |
+| --- | --- |
+| Worldwide maps | Explore OpenStreetMap vector tiles, search 172,513 populated places in 252 countries and territories, or enter coordinates directly. |
+| Design tools | Customize map colors, themes, seasonal decorations, land/water/road layers, borders, text, fonts, layouts and effects. |
+| Personal details | Add custom markers, import static SVG or raster marker artwork, and import GPX routes with adjustable styling and endpoints. |
+| Export | Download PNG, print PDF, or layered raster SVG (RSVG); social and wallpaper presets include exact pixel dimensions. |
+| Responsive workspace | Modern, keyboard-accessible controls, separate desktop/mobile editors, local preferences and reduced-motion support. |
+| Local-first | No login, database, analytics, paid API key or account required. Local search and recently viewed tile caching; fresh uncached map areas need Internet access. |
 
-## Development
+## Technology
 
-Requires Bun 1.5.x and Python 3. The bundled local launcher serves the prebuilt app with Python. If Bun is not installed:
+React · TypeScript · Vite · MapLibre GL · Bun · CSS · OpenStreetMap · OpenFreeMap · GeoNames. Static deployment on Cloudflare Pages.
+
+## Run locally
+
+Requirements: Bun 1.5.x and Python 3.
 
 ```sh
-npm install --prefix .local-tools --no-save bun@1.5.0
+git clone https://github.com/gourab-builds/field-atlas-studio.git
+cd field-atlas-studio
 ./scripts/build-local.sh
+python3 scripts/serve-local.py 7200
 ```
 
-The build runs unit tests, TypeScript checking, translation checks and a production bundle; it also packages corresponding source for AGPL compliance. Run development mode using `bun run dev` (or the local Bun executable). Refresh the searchable gazetteer with `python3 scripts/refresh-gazetteer.py`.
+Open [http://127.0.0.1:7200](http://127.0.0.1:7200). On macOS, after building, you can instead double-click **Open Field Atlas Studio.command**. If Bun is not installed, use `npm install --prefix .local-tools --no-save bun@1.5.0` first. The source archive linked in the app also includes the source manifest needed to rebuild without a Git checkout.
 
-## Map coverage and freshness
+For development run `bun run dev`; refresh the place database with `python3 scripts/refresh-gazetteer.py`.
 
-See [DATA-SOURCES.md](DATA-SOURCES.md). Worldwide maps are supplied by OpenFreeMap / OpenStreetMap, independently of Terraink. City search is local; fresh uncached map areas still require Internet access. This is not a complete offline planet database.
+## Verification
+
+```sh
+bun test
+bun run typecheck
+bun run i18n:check
+bun run build
+```
+
+The release was tested with 40 automated unit tests and manual browser checks covering local search, map rendering, themes, effects, layouts, typography, color controls, markers, GPX import, preferences, and actual PNG, PDF and RSVG exports. See [REVIEW.md](REVIEW.md) for known boundaries and the detailed release review.
 
 ## Deployment
 
-A static hosting service such as Cloudflare Pages can use the following build command with Bun and Python installed:
+Build using `./scripts/build-local.sh` and deploy the resulting `dist/` directory to a static host. The build creates a downloadable corresponding-source archive linked from the app's About panel. The included `public/_headers` defines Cloudflare Pages security headers. No secret is required for the default configuration.
 
-```sh
-bun install --frozen-lockfile && bun run typecheck && bun test && bun run build && python3 scripts/package-source.py
-```
+## Data sources and limitations
 
-Publish the `dist` directory. The default tile provider needs no API token. To use a compatible self-hosted OpenMapTiles TileJSON endpoint, set `VITE_TILEJSON_URL` before building and update the allowed map host in `public/_headers`. Check provider attribution and usage conditions. The local preview is intentionally not indexed; review the domain and robots metadata before a public launch. The source archive is linked from the app's information panel.
+See [DATA-SOURCES.md](DATA-SOURCES.md) for geographic data, update strategy and attribution. Map coverage is worldwide Web Mercator (excluding true poles). The local place index is not a full address directory. The default map provider is independent of Terraink, but its tiles remain an external data dependency. Fully offline planet coverage would require a separately licensed and self-hosted tile dataset.
 
 ## Credits and license
 
-This project is an adapted, independently hosted distribution of [Terraink](https://github.com/yousifamanuel/terraink), upstream commit [d979c8e](https://github.com/yousifamanuel/terraink/tree/d979c8e0ff71834bee6d60bc445477757eb8a3fd), version 0.5.1, originally written by Yousuf Amanuel. Field Atlas Studio adds its own branding, local geocoding data, independent palettes, export and responsive fixes, local startup, security policy, and reproducible build.
+Field Atlas Studio is an independently adapted and hosted derivative of [Terraink](https://github.com/yousifamanuel/terraink), based on [upstream commit d979c8e](https://github.com/yousifamanuel/terraink/tree/d979c8e0ff71834bee6d60bc445477757eb8a3fd) (v0.5.1), originally written by Yousuf Amanuel. This distribution adds its own identity, local geocoding, map-data configuration, visual workspace, responsive interactions, export fixes, privacy controls and reproducible builds. It is not affiliated with Terraink.
 
-The software is licensed under AGPL-3.0 or later with upstream attribution terms retained. See [LICENSE](LICENSE), [full AGPL text](public/licenses/AGPL-3.0.txt), [original trademark terms](TRADEMARK.md), and [data and third-party notices](DATA-SOURCES.md). A public network deployment must offer its corresponding source to users under the applicable AGPL terms. Original Terraink trademarks are not used as this project's branding. No affiliation with Terraink is implied.
+The project is licensed under [AGPL-3.0 or later](LICENSE); the original copyright and additional attribution terms are preserved in [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md). Vengeance UI's adapted components retain their [MIT notice](public/licenses/VENGEANCE-UI.txt). Geographic datasets and fonts have separate applicable licenses, listed in [DATA-SOURCES.md](DATA-SOURCES.md).
+
+Made for the enjoyment of maps, design and exploration.
