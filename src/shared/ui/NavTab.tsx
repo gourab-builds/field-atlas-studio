@@ -44,7 +44,7 @@ export default function NavTab({
       aria-current={ariaCurrent}
       aria-pressed={ariaPressed}
     >
-      <span className="nav-icon-wrap">
+      <span className="nav-icon-wrap" aria-hidden="true">
         <Icon className={`${variant}-nav-icon`} />
         <NavDot count={dot} />
       </span>

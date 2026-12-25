@@ -12,7 +12,7 @@ import {
   EffectsIcon,
   NewsIcon,
   SettingsIcon,
-} from "./Icons";
+} from "./NavigationIcons";
 import type { MobileTab } from "./MobileNavBar";
 import NavTab from "./NavTab";
 

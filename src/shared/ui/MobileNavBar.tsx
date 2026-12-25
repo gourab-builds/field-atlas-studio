@@ -11,7 +11,7 @@ import {
   ColorIcon,
   EffectsIcon,
   SettingsIcon,
-} from "./Icons";
+} from "./NavigationIcons";
 import NavTab from "./NavTab";
 
 export type MobileTab =

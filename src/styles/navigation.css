@@ -1,0 +1,181 @@
+/* Field Atlas Studio — compact, modern editor navigation.
+   Keep the workspace neutral and let the art remain the focus. */
+:root {
+  --atlas-nav-accent: #f0d39b;
+  --atlas-nav-muted: #a9b9c8;
+  --atlas-nav-curve: cubic-bezier(.2,.7,.2,1);
+}
+
+.desktop-nav-tab .nav-icon-wrap,
+.mobile-nav-tab .nav-icon-wrap {
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  transition: transform 160ms var(--atlas-nav-curve);
+}
+
+.desktop-nav-tab:focus-visible,
+.mobile-nav-tab:focus-visible,
+.mobile-nav-settings:focus-visible {
+  outline: 2px solid var(--atlas-nav-accent);
+  outline-offset: -3px;
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .desktop-nav-bar {
+    margin: 9px 8px 9px 9px;
+    min-height: 0;
+    padding: 6px 4px;
+    gap: 3px;
+    border: 1px solid rgba(160,184,204,.16);
+    border-radius: 20px;
+    background: linear-gradient(165deg,#182432 0%,#101a26 38%,#0d1620 100%);
+    box-shadow: inset 0 1px rgba(255,255,255,.045), 0 8px 24px rgba(0,0,0,.22);
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  .desktop-nav-tab {
+    position: relative;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    padding: 5px 3px;
+    gap: 4px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: .66rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: -.015em;
+    color: var(--atlas-nav-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    isolation: isolate;
+  }
+
+  .desktop-nav-tab:first-child { margin-bottom: 4px; }
+
+  .desktop-nav-icon {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+  }
+
+  .desktop-nav-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .65rem;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+
+  .desktop-nav-tab:not(:disabled):hover {
+    color: #f1f7fc;
+    background: rgba(173,204,226,.10);
+    border-color: rgba(173,204,226,.10);
+    transform: none;
+    filter: none;
+  }
+
+  .desktop-nav-tab:not(:disabled):hover .nav-icon-wrap { transform: translateY(-1px); }
+  .desktop-nav-tab:not(:disabled):active .nav-icon-wrap { transform: scale(.92); }
+
+  .desktop-nav-tab.is-active,
+  .desktop-nav-tab.is-active:hover {
+    color: var(--atlas-nav-accent);
+    background: linear-gradient(135deg,rgba(240,211,155,.15),rgba(240,211,155,.055));
+    border-color: rgba(240,211,155,.25);
+    box-shadow: inset 0 1px rgba(255,255,255,.035);
+  }
+
+  .desktop-nav-tab.is-active::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 27%;
+    bottom: 27%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--atlas-nav-accent);
+    box-shadow: 0 0 8px rgba(240,211,155,.20);
+  }
+
+  .desktop-nav-tab--news { margin-top: auto; }
+  .desktop-nav-tab--settings { margin-bottom: 0; cursor: pointer; }
+  .desktop-nav-tab--news + .desktop-nav-tab--settings { margin-top: 0; }
+
+  /* On a shorter desktop, retain every control rather than clipping the bottom. */
+  @media (max-height: 680px) {
+    .desktop-nav-bar { gap: 1px; padding-block: 4px; margin-block: 6px; }
+    .desktop-nav-tab { min-height: 44px; height: 44px; gap: 3px; }
+    .desktop-nav-icon { width: 19px; height: 19px; }
+    .desktop-nav-tab:first-child { margin-bottom: 2px; }
+  }
+}
+
+/* The same icon vocabulary and active treatment on touch devices. */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .mobile-nav {
+    border-radius: 21px;
+    background: #131f2b;
+    border: 1px solid rgba(160,184,204,.20);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .mobile-nav-tabs {
+    align-items: center;
+    gap: 3px;
+    padding: 4px 5px;
+  }
+
+  .mobile-nav-tab {
+    width: 66px;
+    height: 49px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    color: var(--atlas-nav-muted);
+    font: 600 .67rem/1.05 "Instrument Sans", sans-serif;
+    letter-spacing: -.015em;
+    text-transform: none;
+    gap: 4px;
+    scroll-margin-inline: 5px;
+  }
+
+  .mobile-nav-icon { width: 21px; height: 21px; stroke-width: 1.8; }
+  .mobile-nav-label { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .mobile-nav-tab.is-active, .mobile-nav-settings.is-active {
+    color: var(--atlas-nav-accent);
+    background: linear-gradient(135deg,rgba(240,211,155,.16),rgba(240,211,155,.06));
+    border-color: rgba(240,211,155,.25);
+  }
+  .mobile-nav-tab:active .nav-icon-wrap { transform: scale(.93); }
+
+  .mobile-nav-settings {
+    background: #131f2b;
+    color: var(--atlas-nav-muted);
+    border: 1px solid rgba(160,184,204,.20);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 19px;
+    cursor: pointer;
+  }
+  .mobile-nav-settings-icon { width: 23px; height: 23px; stroke-width: 1.8; }
+  .mobile-nav-fade { background: linear-gradient(to right,transparent,#131f2b 92%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-nav-tab,
+  .mobile-nav-tab,
+  .desktop-nav-tab .nav-icon-wrap,
+  .mobile-nav-tab .nav-icon-wrap { transition: none !important; }
+  .desktop-nav-tab:hover .nav-icon-wrap,
+  .desktop-nav-tab:active .nav-icon-wrap,
+  .mobile-nav-tab:active .nav-icon-wrap { transform: none !important; }
+}
