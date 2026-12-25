@@ -1,4 +1,16 @@
+<div align="center">
+
 # Field Atlas Studio
+
+**Design personal map posters from real places.**
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-Launch-bba16a?style=for-the-badge)](https://field-atlas-studio.pages.dev/)
+[![Project](https://img.shields.io/badge/Project-Map%20Design-17242d?style=for-the-badge)](https://github.com/gourab-builds/field-atlas-studio)
+[![Source](https://img.shields.io/badge/Source-GitHub-24292e?style=for-the-badge&logo=github)](https://github.com/gourab-builds/field-atlas-studio)
+
+[**Open live website**](https://field-atlas-studio.pages.dev/) · [Download ZIP](https://github.com/gourab-builds/field-atlas-studio/archive/refs/heads/main.zip) · [Quick start](#run-locally) · [Features](#features)
+
+</div>
 
 **Create personal map art from real places.** An interactive, local-first cartographic editor for custom city maps, print posters and wallpapers, with complete control over how your map looks.
 
@@ -32,6 +44,20 @@ Map images are often generic, low-resolution, or difficult to customize. Field A
 React · TypeScript · Vite · MapLibre GL · Bun · CSS · OpenStreetMap · OpenFreeMap · GeoNames. Static deployment on Cloudflare Pages.
 
 ## Run locally
+
+### Get the project
+
+**Download ZIP:** visit the [repository](https://github.com/gourab-builds/field-atlas-studio), choose **Code → Download ZIP** (or use the [direct download](https://github.com/gourab-builds/field-atlas-studio/archive/refs/heads/main.zip)), then extract the archive and open the project folder in VS Code or a terminal.
+
+**Clone using Git:**
+
+```bash
+git clone https://github.com/gourab-builds/field-atlas-studio.git
+cd field-atlas-studio
+```
+
+Follow the requirements and startup commands below.
+
 
 Requirements: Bun 1.5.x and Python 3.
 
