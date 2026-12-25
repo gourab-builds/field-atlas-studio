@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const HOME = "https://field-atlas-studio.pages.dev/";
 const read = (file: string) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
@@ -66,5 +66,21 @@ test("truthful structured website and application metadata retains upstream attr
     const offset = icon.readUInt32LE(entry + 12);
     const expected = readFileSync(new URL("../public/assets/favicon-" + size + ".png", import.meta.url));
     expect(icon.subarray(offset, offset + length).equals(expected)).toBe(true);
+  }
+});
+
+test("IndexNow ownership proof uses its exact root filename and UTF-8 key", () => {
+  const directory = new URL("../public/", import.meta.url);
+  const keys = readdirSync(directory).filter(name => /^[a-f0-9]{32}\.txt$/.test(name));
+  const valid = (filename: string, content: string) =>
+    /^[a-f0-9]{32}\.txt$/.test(filename) && content === filename.slice(0, -4);
+  const fixture = "0123456789abcdef0123456789abcdef";
+  expect(valid(fixture + ".txt", fixture)).toBe(true);
+  expect(valid(fixture + ".txt", "wrong")).toBe(false);
+  expect(valid("short.txt", "short")).toBe(false);
+  // CI intentionally has no deployment authorization key. When present
+  // locally, validate the ignored file without disclosing its location.
+  for (const filename of keys) {
+    expect(valid(filename, readFileSync(new URL(filename, directory), "utf8"))).toBe(true);
   }
 });

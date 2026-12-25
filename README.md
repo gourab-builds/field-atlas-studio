@@ -63,6 +63,8 @@ The Checks workflow validates the code on pushes and pull requests. The [Website
 
 Build using `./scripts/build-local.sh` and deploy the resulting `dist/` directory to a static host. The build creates a downloadable corresponding-source archive linked from the app's About panel. The included `public/_headers` defines Cloudflare Pages security headers. No secret is required for the default configuration.
 
+Optional [IndexNow](https://www.indexnow.org/documentation) submissions require a deployment-specific ownership proof: a privately generated 32-character hexadecimal key stored as UTF-8 text at `public/<key>.txt`, containing only the exact key. Keep this proof and its location out of GitHub; the build copies the ignored local file to the deployment root, while the corresponding-source archive excludes it. Notify participating search engines only when public URLs genuinely change.
+
 ## Data sources and limitations
 
 See [DATA-SOURCES.md](DATA-SOURCES.md) for geographic data, update strategy and attribution. Map coverage is worldwide Web Mercator (excluding true poles). The local place index is not a full address directory. The default map provider is independent of Terraink, but its tiles remain an external data dependency. Fully offline planet coverage would require a separately licensed and self-hosted tile dataset.
